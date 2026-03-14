@@ -11,6 +11,15 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+    inputs:
+      deploy_mode:
+        description: "Deploy mode (production or dev for unminified JS with source maps)"
+        required: false
+        default: "production"
+        type: choice
+        options:
+          - production
+          - dev
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -56,6 +65,8 @@ jobs:
         run: pnpm install
       - name: Build with Next.js
         run: pnpm build
+        env:
+          DEPLOY_MODE: ${{ github.event.inputs.deploy_mode || 'production' }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
