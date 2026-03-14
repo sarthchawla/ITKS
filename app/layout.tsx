@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { ThemeProvider } from "./context/theme-context";
+import { AgentationWrapper } from "./components/agentation-wrapper";
 
 export const metadata: Metadata = {
   title: {
@@ -68,6 +69,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           {children}
+          <AgentationWrapper />
         </ThemeProvider>
       </body>
     </html>

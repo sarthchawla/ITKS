@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@next/mdx": "^13.5.4",
+    "agentation": "^2.3.3",
     "contentlayer": "^0.3.4",
     "framer-motion": "^10.16.4",
     "lucide-react": "^0.284.0",
