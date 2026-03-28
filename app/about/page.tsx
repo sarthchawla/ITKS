@@ -1,7 +1,7 @@
 "use client";
 import { Navigation } from "../components/nav";
 import { motion } from "framer-motion";
-import { Award, Users, Target, Heart, TrendingUp, Shield } from "lucide-react";
+import { Users, Target, Heart } from "lucide-react";
 
 const values = [
   {
@@ -19,47 +19,14 @@ const values = [
     title: "Collaboration",
     description: "We believe in working closely with our clients to understand and realize their unique vision.",
   },
-  {
-    icon: TrendingUp,
-    title: "Innovation",
-    description: "Constantly evolving our methods and embracing new technologies to deliver cutting-edge solutions.",
-  },
-  {
-    icon: Shield,
-    title: "Reliability",
-    description: "Delivering on our promises with consistent quality, on-time completion, and budget adherence.",
-  },
-  {
-    icon: Award,
-    title: "Quality",
-    description: "Uncompromising commitment to superior craftsmanship and attention to detail in every aspect.",
-  },
 ];
 
 const team = [
   {
-    name: "Rajesh Sharma",
-    role: "Founder & Lead Architect",
+    name: "Amit Chawla",
+    role: "Founder",
     image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
-    description: "15+ years of experience in architectural design and project management",
-  },
-  {
-    name: "Priya Mehta",
-    role: "Interior Design Director",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
-    description: "Award-winning interior designer specializing in luxury residential projects",
-  },
-  {
-    name: "Amit Kumar",
-    role: "Project Manager",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
-    description: "Expert in managing large-scale commercial and residential developments",
-  },
-  {
-    name: "Neha Patel",
-    role: "Senior Designer",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
-    description: "Specialist in sustainable design and innovative space planning solutions",
+    description: "A seasoned industry leader with over 26 years of national and international experience in corporate, commercial, retail, and hospitality interiors. Previously DGM Finishes (Interior) at Larsen & Toubro for 13+ years and Sr. Project Manager (Interior) at MAKS INC, Kuwait for 5+ years.",
   },
 ];
 
@@ -111,13 +78,13 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-gray-600 dark:text-zinc-400 leading-relaxed">
                 <p>
-                  Founded in 2009, Infinity Turnkey Solutions began with a simple yet powerful vision: to create spaces that inspire, function beautifully, and stand the test of time. What started as a small team of passionate designers has grown into a full-service design and construction firm.
+                  Founded in 2009, Infinity Turnkey Solution began with a yet powerful vision: to create spaces that inspire, function beautifully, and stand the test of time. Over the past 15 years, we've had the privilege of working on 500 projects across residential, commercial, and hospitality sector. Each project has been an opportunity to push boundaries, innovate, and deliver excellence.
                 </p>
                 <p>
-                  Over the past 15 years, we've had the privilege of working on over 500 projects across residential, commercial, and hospitality sectors. Each project has been an opportunity to push boundaries, innovate, and deliver excellence.
+                  Every great space begins with a vision. Our journey started with a simple belief - that thoughtful design has the power to transform not just spaces, but the way people live in.
                 </p>
                 <p>
-                  Today, we're proud to be recognized as one of the leading design and construction firms, known for our commitment to quality, innovation, and client satisfaction. Our team of 50+ professionals brings together diverse expertise in architecture, interior design, project management, and construction.
+                  Founded with a passion for architecture and interior design, our company was built on creativity, precision and deep understanding of client needs. From concept to completion, we focus on delivering designs that are functional, beautiful, and stand the test of time.
                 </p>
               </div>
             </motion.div>
@@ -244,14 +211,14 @@ export default function AboutPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Meet Our Team
+              Founder's Journey
             </h2>
             <p className="text-xl text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto">
-              The talented professionals behind our success
+              The visionary leader behind our success
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 max-w-md mx-auto gap-8">
             {team.map((member, index) => (
               <motion.div
                 key={index}

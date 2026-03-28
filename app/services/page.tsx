@@ -17,12 +17,12 @@ const services = [
     title: "Interior Design",
     description: "Transform your living or working space with our expert interior design services. We create environments that are both aesthetically pleasing and highly functional.",
     features: [
-      "Space Planning & Layout Design",
-      "Color Consultation & Material Selection",
-      "Custom Furniture Design",
-      "Lighting Design & Implementation",
-      "3D Visualization & Rendering",
-      "Sustainable Design Solutions"
+      "Space Planning and Conceptualization",
+      "3D Visualization and Mood Boards",
+      "Material Selection and Specification",
+      "Detailing and Marking Drawings",
+      "Site Supervision and Coordination",
+      "Procurement and Vendor Management"
     ],
     image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80",
   },
@@ -74,27 +74,27 @@ const process = [
   {
     step: "01",
     title: "Consultation",
-    description: "Initial meeting to understand your vision, requirements, and budget",
+    description: "Discuss the client requirements, goals and budget. Understand the site/space and its purpose.",
   },
   {
     step: "02",
     title: "Concept Design",
-    description: "Creating preliminary designs and 3D visualizations for your approval",
+    description: "Creating preliminary design and 3D visualization for approval.",
   },
   {
     step: "03",
     title: "Planning",
-    description: "Detailed planning, material selection, and project timeline development",
+    description: "Process of organizing space efficiently to ensure functionality, comfort and smooth movement.",
   },
   {
     step: "04",
     title: "Execution",
-    description: "Professional implementation with regular updates and quality checks",
+    description: "Professional implementation with regular updates, quality check.",
   },
   {
     step: "05",
     title: "Handover",
-    description: "Final walkthrough, documentation, and post-project support",
+    description: "Final walkthrough, documentation and post-project support.",
   },
 ];
 

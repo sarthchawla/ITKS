@@ -10,10 +10,10 @@ export const metadata: Metadata = {
     default: "itks.in",
     template: "%s | itks.in",
   },
-  description: "Interior, Architecture design Interior and Contracting Project Management",
+  description: "Transforming spaces into extraordinary experience through innovative interior design, architecture and comprehensive project management.",
   openGraph: {
     title: "itks.in",
-    description: "Interior, Architecture design Interior and Contracting Project Management",
+    description: "Transforming spaces into extraordinary experience through innovative interior design, architecture and comprehensive project management.",
     url: "https://itks.in",
     siteName: "itks.in",
     images: [

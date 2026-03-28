@@ -45,45 +45,45 @@ const services = [
 
 const projects = [
   {
-    title: "Modern Luxury Villa",
+    title: "Orris Infrastructure",
     category: "Residential",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
   },
   {
-    title: "Corporate Office Space",
+    title: "Bentex Office",
     category: "Commercial",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
   },
   {
-    title: "Boutique Hotel Interior",
+    title: "Neemrana Hotel",
     category: "Hospitality",
     image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
   },
   {
-    title: "Contemporary Apartment",
-    category: "Residential",
+    title: "Zythos Loft Bar and Brew",
+    category: "Renovation",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
   },
 ];
 
 const testimonials = [
   {
-    quote: "ITKS transformed our office space beyond our expectations. Their attention to detail and professional approach made the entire process seamless.",
-    author: "Rajesh Kumar",
-    role: "CEO",
-    company: "Tech Innovations Ltd",
+    quote: "Review",
+    author: "Client Name",
+    role: "Profession",
+    company: "",
   },
   {
-    quote: "The team's creativity and expertise in interior design helped us create a home that truly reflects our personality. Highly recommended!",
-    author: "Priya Sharma",
-    role: "Homeowner",
-    company: "Mumbai",
+    quote: "Review",
+    author: "Client Name",
+    role: "Profession",
+    company: "",
   },
   {
-    quote: "Outstanding project management and execution. They delivered our commercial project on time and within budget with exceptional quality.",
-    author: "Amit Patel",
-    role: "Director",
-    company: "Retail Solutions Inc",
+    quote: "Review",
+    author: "Client Name",
+    role: "Profession",
+    company: "",
   },
 ];
 
@@ -194,22 +194,42 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {[
               {
                 icon: Sparkles,
-                title: "Innovative Design",
-                description: "Cutting-edge designs that push boundaries while maintaining functionality",
-              },
-              {
-                icon: Building2,
-                title: "Quality Craftsmanship",
-                description: "Meticulous attention to detail with premium materials and skilled execution",
+                title: "Expertise and Experience",
+                description: "Over 26 years of national and international experience across diverse sectors",
               },
               {
                 icon: HomeIcon,
-                title: "Client-Centric Approach",
+                title: "Client Focused Approach",
                 description: "Your vision is our priority, with personalized solutions for every project",
+              },
+              {
+                icon: Building2,
+                title: "Quality Assurance",
+                description: "Uncompromising commitment to the highest quality standards in every project",
+              },
+              {
+                icon: PaintBucket,
+                title: "Creative and Functional Design",
+                description: "Designs that are both aesthetically stunning and practically functional",
+              },
+              {
+                icon: Ruler,
+                title: "On Time Project Delivery",
+                description: "Consistent track record of delivering projects on schedule and within budget",
+              },
+              {
+                icon: Sparkles,
+                title: "Transparent Communication",
+                description: "Open and honest communication throughout every phase of your project",
+              },
+              {
+                icon: HomeIcon,
+                title: "Customized Solution",
+                description: "Tailored solutions designed to meet your unique requirements and preferences",
               },
             ].map((item, index) => (
               <motion.div

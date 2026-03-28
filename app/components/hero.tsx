@@ -37,8 +37,9 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-xl md:text-2xl text-gray-700 dark:text-zinc-300 mb-8 max-w-3xl mx-auto leading-relaxed"
         >
-          Transforming spaces into extraordinary experiences through innovative
-          interior design, architecture, and comprehensive project management
+          Transforming spaces into extraordinary experience through innovative
+          interior design, architecture and comprehensive project management.
+          With a passion for design excellence and innovation.
         </motion.p>
 
         <motion.div
