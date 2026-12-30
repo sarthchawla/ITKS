@@ -5,7 +5,6 @@ import { Hero } from "./components/hero";
 import { Navigation } from "./components/nav";
 import { ServiceCard } from "./components/service-card";
 import { ProjectCard } from "./components/project-card";
-import { Testimonial } from "./components/testimonial";
 import { 
   Home as HomeIcon, 
   Building2, 
@@ -66,26 +65,6 @@ const projects = [
   },
 ];
 
-const testimonials = [
-  {
-    quote: "Review",
-    author: "Client Name",
-    role: "Profession",
-    company: "",
-  },
-  {
-    quote: "Review",
-    author: "Client Name",
-    role: "Profession",
-    company: "",
-  },
-  {
-    quote: "Review",
-    author: "Client Name",
-    role: "Profession",
-    company: "",
-  },
-];
 
 export default function Home() {
   return (
@@ -147,7 +126,7 @@ export default function Home() {
             </div>
             <Link
               href="/projects"
-              className="hidden md:flex items-center gap-2 text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors group"
+              className="hidden md:flex min-h-[44px] items-center gap-2 text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors group"
             >
               View All Projects
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -168,7 +147,7 @@ export default function Home() {
 
           <Link
             href="/projects"
-            className="md:hidden flex items-center justify-center gap-2 text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors group mt-8"
+            className="md:hidden flex min-h-[44px] items-center justify-center gap-2 text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors group mt-8"
           >
             View All Projects
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -251,39 +230,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 px-6 bg-white dark:bg-black">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Client Testimonials
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto">
-              Hear what our satisfied clients have to say
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Testimonial
-                key={index}
-                quote={testimonial.quote}
-                author={testimonial.author}
-                role={testimonial.role}
-                company={testimonial.company}
-                delay={index * 0.1}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-24 px-6 bg-gradient-to-br from-gray-100 via-gray-50 to-gray-100 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900">
         <div className="container mx-auto text-center">
@@ -317,48 +263,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 px-6 bg-white dark:bg-black border-t border-gray-200 dark:border-zinc-800">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <h3 className="text-gray-900 dark:text-white font-bold text-xl mb-4">ITKS</h3>
-              <p className="text-gray-600 dark:text-zinc-400 text-sm">
-                Infinity Turnkey Solutions - Your partner in creating exceptional spaces
-              </p>
-            </div>
-            <div>
-              <h4 className="text-gray-900 dark:text-white font-semibold mb-4">Services</h4>
-              <ul className="space-y-2 text-gray-600 dark:text-zinc-400 text-sm">
-                <li><Link href="/services" className="hover:text-gray-900 dark:hover:text-white transition-colors">Interior Design</Link></li>
-                <li><Link href="/services" className="hover:text-gray-900 dark:hover:text-white transition-colors">Architecture</Link></li>
-                <li><Link href="/services" className="hover:text-gray-900 dark:hover:text-white transition-colors">Project Management</Link></li>
-                <li><Link href="/services" className="hover:text-gray-900 dark:hover:text-white transition-colors">Contracting</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-gray-900 dark:text-white font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-gray-600 dark:text-zinc-400 text-sm">
-                <li><Link href="/about" className="hover:text-gray-900 dark:hover:text-white transition-colors">About Us</Link></li>
-                <li><Link href="/projects" className="hover:text-gray-900 dark:hover:text-white transition-colors">Projects</Link></li>
-                <li><Link href="/contact" className="hover:text-gray-900 dark:hover:text-white transition-colors">Contact</Link></li>
-                <li><Link href="/privacy" className="hover:text-gray-900 dark:hover:text-white transition-colors">Privacy Policy</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-gray-900 dark:text-white font-semibold mb-4">Contact</h4>
-              <ul className="space-y-2 text-gray-600 dark:text-zinc-400 text-sm">
-                <li>+91-9999-207-909</li>
-                <li>info@itks.in</li>
-                <li>www.itks.in</li>
-              </ul>
-            </div>
-          </div>
-          <div className="pt-8 border-t border-gray-200 dark:border-zinc-800 text-center text-gray-500 dark:text-zinc-500 text-sm">
-            <p>&copy; {new Date().getFullYear()} Infinity Turnkey Solutions. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

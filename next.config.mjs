@@ -9,6 +9,7 @@ const nextConfig = {
     mdxRs: true,
   },
   output: "export",
+  trailingSlash: true,
   outputFileTracing: true,
   ...(isDevDeploy && {
     productionBrowserSourceMaps: true,

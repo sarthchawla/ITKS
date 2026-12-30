@@ -9,6 +9,11 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   body {
@@ -215,7 +220,7 @@ img {
 }
 
 img[loading="lazy"] {
-  @apply opacity-0;
+  @apply opacity-100;
 }
 
 img[loading="lazy"].loaded {

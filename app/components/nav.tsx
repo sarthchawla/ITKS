@@ -41,7 +41,7 @@ export const Navigation: React.FC = () => {
           {/* Logo */}
           <Link
             href="/"
-            className="text-xl font-bold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors duration-200"
+            className="flex min-h-[44px] items-center px-2 -ml-2 text-xl font-bold text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors duration-200"
           >
             <span className="font-display">ITKS</span>
           </Link>
@@ -52,7 +52,7 @@ export const Navigation: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200 font-medium"
+                className="flex min-h-[44px] items-center text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200 font-medium"
               >
                 {link.label}
               </Link>
@@ -65,8 +65,10 @@ export const Navigation: React.FC = () => {
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="grid h-11 w-11 place-items-center text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -87,7 +89,7 @@ export const Navigation: React.FC = () => {
               transition={{ duration: 0.3 }}
               className="md:hidden border-t border-gray-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg"
             >
-              <nav className="container mx-auto px-6 py-6 flex flex-col gap-4">
+              <nav id="mobile-menu" className="container mx-auto px-6 py-6 flex flex-col gap-1">
                 {navLinks.map((link, index) => (
                   <motion.div
                     key={link.href}
@@ -98,7 +100,7 @@ export const Navigation: React.FC = () => {
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block text-gray-700 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-200 text-lg font-medium py-2"
+                      className="flex min-h-[44px] items-center text-gray-700 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-200 text-lg font-medium py-2"
                     >
                       {link.label}
                     </Link>

@@ -1,5 +1,5 @@
 "use client";
-import { Chrome, Mail, PhoneCall, MapPin, Clock, Send } from "lucide-react";
+import { Chrome, Mail, PhoneCall, Clock, Send } from "lucide-react";
 import Link from "next/link";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
@@ -25,12 +25,6 @@ const contactInfo = [
     details: ["www.itks.in"],
     href: "https://www.itks.in",
   },
-  {
-    icon: <MapPin size={24} />,
-    title: "Address",
-    details: ["India"],
-    href: "#",
-  },
 ];
 
 const workingHours = [
@@ -48,12 +42,36 @@ export default function ContactPage() {
     message: "",
   });
 
+  const [mailStatus, setMailStatus] = useState("");
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
-    alert("Thank you for your message! We'll get back to you soon.");
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+    // No form backend yet: hand the enquiry to the visitor's own email app
+    // instead of pretending it was sent. Fields are kept, not cleared.
+    const subjectLabels: Record<string, string> = {
+      "interior-design": "Interior Design",
+      architecture: "Architecture",
+      "project-management": "Project Management",
+      contracting: "Contracting",
+      consultation: "General Consultation",
+      other: "Other",
+    };
+    const subject = `Website enquiry: ${subjectLabels[formData.subject] || formData.subject}`;
+    const body = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone ? `Phone: ${formData.phone}` : null,
+      "",
+      formData.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    setMailStatus(
+      "Your email app should now open with this message addressed to info@itks.in — please press send there to complete your enquiry. If nothing opens, email us directly at info@itks.in or call +91-9999-207-909."
+    );
+    window.location.href = `mailto:info@itks.in?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
   };
 
   const handleChange = (
@@ -88,7 +106,7 @@ export default function ContactPage() {
       {/* Contact Info Cards */}
       <section className="py-20 px-6 bg-gray-50 dark:bg-zinc-900">
         <div className="container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20 max-w-5xl mx-auto">
             {contactInfo.map((info, index) => (
               <motion.div
                 key={index}
@@ -134,7 +152,13 @@ export default function ContactPage() {
               className="lg:col-span-2"
             >
               <div className="bg-white dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-2xl p-8 shadow-sm dark:shadow-none">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Send Us a Message</h2>
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Send Us a Message</h2>
+                <p className="text-gray-600 dark:text-zinc-400 mb-6">
+                  This form opens your email app with your message addressed to{" "}
+                  <a href="mailto:info@itks.in" className="inline-flex min-h-[44px] items-center underline text-gray-900 dark:text-white">info@itks.in</a>
+                  {" "}— or call us on{" "}
+                  <a href="tel:+919999207909" className="inline-flex min-h-[44px] items-center underline text-gray-900 dark:text-white">+91-9999-207-909</a>.
+                </p>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -227,9 +251,14 @@ export default function ContactPage() {
                     type="submit"
                     className="w-full md:w-auto px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-zinc-200 transition-all duration-300 flex items-center justify-center gap-2 group"
                   >
-                    Send Message
+                    Send Message via Email
                     <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </button>
+                  {mailStatus && (
+                    <p role="status" className="text-sm text-gray-700 dark:text-zinc-300">
+                      {mailStatus}
+                    </p>
+                  )}
                 </form>
               </div>
             </motion.div>
@@ -263,33 +292,13 @@ export default function ContactPage() {
                 </p>
                 <p className="text-gray-600 dark:text-zinc-400 leading-relaxed">
                   For urgent matters, please call us directly at{" "}
-                  <a href="tel:+91-9999-207-909" className="text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors">
+                  <a href="tel:+91-9999-207-909" className="inline-flex min-h-[44px] items-center text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors">
                     +91-9999-207-909
                   </a>
                 </p>
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* Map Section (Placeholder) */}
-      <section className="py-20 px-6 bg-gradient-to-b from-gray-50 to-white dark:from-zinc-900 dark:to-black">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="bg-white dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 rounded-2xl overflow-hidden h-96 flex items-center justify-center shadow-sm dark:shadow-none">
-              <div className="text-center">
-                <MapPin className="w-16 h-16 text-gray-400 dark:text-zinc-600 mx-auto mb-4" />
-                <p className="text-gray-600 dark:text-zinc-500 text-lg">Map integration placeholder</p>
-                <p className="text-gray-500 dark:text-zinc-600 text-sm mt-2">Add your Google Maps embed or location details here</p>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -311,7 +320,7 @@ export default function ContactPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="/projects"
+                href="/projects/"
                 className="px-8 py-4 border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300"
               >
                 View Our Work

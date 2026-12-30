@@ -9,8 +9,9 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-full bg-white/10 dark:bg-zinc-900/80 backdrop-blur-lg border border-gray-300/20 dark:border-zinc-700/50 hover:bg-white/20 dark:hover:bg-zinc-800/80 transition-all duration-300 shadow-lg hover:shadow-xl"
+      className="grid h-11 w-11 place-items-center rounded-full bg-white/10 dark:bg-zinc-900/80 backdrop-blur-lg border border-gray-300/20 dark:border-zinc-700/50 hover:bg-white/20 dark:hover:bg-zinc-800/80 transition-all duration-300 shadow-lg hover:shadow-xl"
       aria-label="Toggle theme"
+      aria-pressed={theme === "dark"}
     >
       <motion.div
         initial={false}

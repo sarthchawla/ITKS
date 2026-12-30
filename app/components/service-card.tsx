@@ -31,6 +31,7 @@ export const ServiceCard = ({
         <img
           src={image}
           alt={title}
+          loading="lazy"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-white via-white/50 to-transparent dark:from-zinc-900 dark:via-zinc-900/50" />
@@ -46,7 +47,7 @@ export const ServiceCard = ({
         
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 mt-4 text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors group/link"
+          className="inline-flex min-h-[44px] items-center gap-2 mt-2 py-2 text-gray-900 dark:text-white hover:text-gray-700 dark:hover:text-zinc-300 transition-colors group/link"
         >
           Learn More
           <svg

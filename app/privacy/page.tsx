@@ -3,18 +3,18 @@ import { Navigation } from "../components/nav";
 
 export default function Privacy() {
 	return (
-		<div className="bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0">
+		<div className="bg-white dark:bg-black min-h-screen">
 			<Navigation />
 			<div className="container flex items-center justify-center min-h-screen px-4 mx-auto">
 				<div className="max-w-4xl mx-auto mt-32 mb-16 sm:mt-16">
-					<h1 className="text-4xl font-bold text-zinc-100 font-display mb-8">
+					<h1 className="text-4xl font-bold text-gray-900 dark:text-zinc-100 font-display mb-8">
 						Privacy Policy
 					</h1>
 					
-					<div className="prose prose-invert prose-zinc max-w-none">
-						<div className="space-y-8 text-zinc-300">
+					<div className="prose prose-zinc dark:prose-invert max-w-none">
+						<div className="space-y-8 text-gray-700 dark:text-zinc-300">
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Introduction
 								</h2>
 								<p className="leading-relaxed">
@@ -25,7 +25,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Information We Collect
 								</h2>
 								<p className="leading-relaxed mb-3">
@@ -41,7 +41,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									How We Use Your Information
 								</h2>
 								<p className="leading-relaxed mb-3">
@@ -59,7 +59,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Sharing Your Information
 								</h2>
 								<p className="leading-relaxed">
@@ -75,7 +75,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Data Security
 								</h2>
 								<p className="leading-relaxed">
@@ -86,7 +86,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Your Rights
 								</h2>
 								<p className="leading-relaxed mb-3">
@@ -102,7 +102,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Cookies and Tracking Technologies
 								</h2>
 								<p className="leading-relaxed">
@@ -113,7 +113,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Third-Party Links
 								</h2>
 								<p className="leading-relaxed">
@@ -123,7 +123,7 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Changes to This Privacy Policy
 								</h2>
 								<p className="leading-relaxed">
@@ -136,16 +136,16 @@ export default function Privacy() {
 							</section>
 
 							<section>
-								<h2 className="text-2xl font-semibold text-zinc-200 mb-4">
+								<h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-200 mb-4">
 									Contact Us
 								</h2>
 								<p className="leading-relaxed">
 									If you have any questions about this Privacy Policy, please contact us at:
 								</p>
 								<ul className="list-none space-y-2 mt-4">
-									<li>Email: <a href="mailto:info@itks.in" className="text-zinc-100 hover:text-white underline">info@itks.in</a></li>
-									<li>Phone: <a href="tel:+91-9999-207-909" className="text-zinc-100 hover:text-white underline">+91-9999-207-909</a></li>
-									<li>Website: <a href="https://www.itks.in" className="text-zinc-100 hover:text-white underline" target="_blank" rel="noopener noreferrer">www.itks.in</a></li>
+									<li>Email: <a href="mailto:info@itks.in" className="inline-flex min-h-[44px] items-center text-gray-900 dark:text-zinc-100 hover:text-gray-700 dark:hover:text-white underline">info@itks.in</a></li>
+									<li>Phone: <a href="tel:+91-9999-207-909" className="inline-flex min-h-[44px] items-center text-gray-900 dark:text-zinc-100 hover:text-gray-700 dark:hover:text-white underline">+91-9999-207-909</a></li>
+									<li>Website: <a href="https://www.itks.in" className="inline-flex min-h-[44px] items-center text-gray-900 dark:text-zinc-100 hover:text-gray-700 dark:hover:text-white underline" target="_blank" rel="noopener noreferrer">www.itks.in</a></li>
 								</ul>
 							</section>
 						</div>

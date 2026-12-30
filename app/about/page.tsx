@@ -25,7 +25,6 @@ const team = [
   {
     name: "Amit Chawla",
     role: "Founder",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
     description: "A seasoned industry leader with over 26 years of national and international experience in corporate, commercial, retail, and hospitality interiors. Previously DGM Finishes (Interior) at Larsen & Toubro for 13+ years and Sr. Project Manager (Interior) at MAKS INC, Kuwait for 5+ years.",
   },
 ];
@@ -41,7 +40,7 @@ const milestones = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-white dark:bg-black min-h-screen">
+    <div className="bg-white dark:bg-black min-h-screen overflow-x-clip">
       <Navigation />
 
       {/* Hero Section */}
@@ -64,11 +63,11 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="py-20 px-6 bg-gray-50 dark:bg-zinc-900">
+      <section className="py-20 px-6 bg-gray-50 dark:bg-zinc-900 overflow-hidden">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -89,7 +88,7 @@ export default function AboutPage() {
               </div>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -98,7 +97,7 @@ export default function AboutPage() {
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
                 <img
                   src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80"
-                  alt="Our Team"
+                  alt="ITKS workspace" loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -228,13 +227,13 @@ export default function AboutPage() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="group"
               >
-                <div className="relative rounded-2xl overflow-hidden aspect-square mb-4">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent dark:from-black dark:via-black/50 opacity-60" />
+                <div
+                  aria-hidden="true"
+                  className="relative rounded-2xl overflow-hidden aspect-square mb-4 flex items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300 dark:from-zinc-800 dark:to-zinc-900"
+                >
+                  <span className="text-7xl font-bold tracking-tight text-gray-500 dark:text-zinc-500">
+                    {member.name.split(" ").map((part) => part[0]).join("")}
+                  </span>
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">{member.name}</h3>
                 <p className="text-gray-600 dark:text-zinc-400 text-sm mb-2">{member.role}</p>
@@ -262,7 +261,7 @@ export default function AboutPage() {
               Ready to start your next project? We'd love to hear from you
             </p>
             <a
-              href="/contact"
+              href="/contact/"
               className="inline-block px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-zinc-200 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               Get In Touch
