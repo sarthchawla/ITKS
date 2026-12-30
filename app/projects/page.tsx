@@ -193,7 +193,8 @@ export default function ProjectsPage() {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                aria-pressed={selectedCategory === category}
+                className={`min-h-[44px] px-6 py-2 rounded-full font-medium transition-all duration-300 ${
                   selectedCategory === category
                     ? "bg-gray-900 dark:bg-white text-white dark:text-black"
                     : "bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-white/20"
@@ -228,6 +229,7 @@ export default function ProjectsPage() {
                   <img
                     src={project.image}
                     alt={project.title}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent dark:from-zinc-900 dark:via-zinc-900/50" />
@@ -311,7 +313,7 @@ export default function ProjectsPage() {
               Let's discuss your project and bring your vision to life
             </p>
             <a
-              href="/contact"
+              href="/contact/"
               className="inline-block px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-zinc-200 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               Start Your Project

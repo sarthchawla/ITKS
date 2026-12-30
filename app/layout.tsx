@@ -3,27 +3,31 @@ import { Inter } from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { ThemeProvider } from "./context/theme-context";
-import { AgentationWrapper } from "./components/agentation-wrapper";
+import { Footer } from "./components/footer";
+
+// Dev-only annotation toolbar: never shipped to production visitors.
+const AgentationWrapper =
+  process.env.NODE_ENV === "development"
+    ? require("./components/agentation-wrapper").AgentationWrapper
+    : () => null;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://itks.in"),
   title: {
-    default: "itks.in",
-    template: "%s | itks.in",
+    default:
+      "Infinity Turnkey Solutions (ITKS) | Interior Design, Architecture & Turnkey Contracting",
+    template: "%s | ITKS — Infinity Turnkey Solutions",
   },
-  description: "Transforming spaces into extraordinary experience through innovative interior design, architecture and comprehensive project management.",
+  description:
+    "Infinity Turnkey Solutions (ITKS) delivers interior design, architecture, project management and contracting for residential, commercial, hospitality and healthcare spaces.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "itks.in",
-    description: "Transforming spaces into extraordinary experience through innovative interior design, architecture and comprehensive project management.",
-    url: "https://itks.in",
-    siteName: "itks.in",
-    images: [
-      {
-        url: "https://itks.in/favicon.png",
-        width: 1920,
-        height: 1080,
-      },
-    ],
-    locale: "en-US",
+    title: "Infinity Turnkey Solutions (ITKS)",
+    description:
+      "Interior design, architecture, project management and contracting for residential, commercial, hospitality and healthcare spaces.",
+    url: "https://itks.in/",
+    siteName: "Infinity Turnkey Solutions",
+    locale: "en_IN",
     type: "website",
   },
   robots: {
@@ -38,8 +42,10 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "itks",
-    card: "summary_large_image",
+    title: "Infinity Turnkey Solutions (ITKS)",
+    description:
+      "Interior design, architecture, project management and contracting.",
+    card: "summary",
   },
   icons: {
     shortcut: "/favicon.png",
@@ -69,6 +75,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           {children}
+          <Footer />
           <AgentationWrapper />
         </ThemeProvider>
       </body>

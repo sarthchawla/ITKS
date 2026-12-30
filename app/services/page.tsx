@@ -160,6 +160,7 @@ export default function ServicesPage() {
                   <img
                     src={service.image}
                     alt={service.title}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -230,7 +231,7 @@ export default function ServicesPage() {
               Ready to transform your space? Get in touch with us today for a consultation
             </p>
             <a
-              href="/contact"
+              href="/contact/"
               className="inline-block px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-zinc-200 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               Contact Us
